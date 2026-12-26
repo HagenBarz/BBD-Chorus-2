@@ -1,22 +1,11 @@
-# JUCE Projucer build outputs and intermediate files
-Builds/**/build/
-Builds/**/*.o
-Builds/**/*.d
-Builds/**/*.a
-Builds/**/*.so
-Builds/**/*.vst3/
-Builds/**/pre_build/
+# JUCE Projucer generated folders (keep *.jucer tracked)
+Builds/
+JuceLibraryCode/
 
-# CMake build directories
+# CMake build directories & local packaging
 build/
 build-cmake/
-
-# Local source backups and hardware reference files
-Source/backup*/
-Source/backup*.zip
-boss-ce2-chorus-schematic.webp
-MN3101.pdf
-MN3101.webp
+dist/
 
 # IDE & OS files
 .vscode/
@@ -25,9 +14,3 @@ MN3101.webp
 *~
 .DS_Store
 Thumbs.db
-
-# SoundFont binary files (if placed in project directory)
-*.sf2
-*.sf3
-*.SF2
-*.SF3
