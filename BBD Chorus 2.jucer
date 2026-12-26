@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="SMesxq" name="BBD Chorus 2" projectType="audioplug" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" companyWebsite="https://hagenbarz.de"
+              companyEmail="mail@hagenbarz.de" companyName="Haba the Jut" pluginFormats="buildLV2,buildStandalone,buildVST3"
+              pluginVST3Category="Fx|Modulation" pluginLV2PluginClass="ModulatorPlugin"
+              pluginManufacturerCode="HbTJ">
+  <MAINGROUP id="Ren5HT" name="BBD Chorus 2">
+    <GROUP id="{7029B762-A7C5-A893-0266-AA4572C15BCA}" name="Source">
+      <FILE id="BoMRWC" name="PluginProcessor.cpp" compile="1" resource="0"
+            file="Source/PluginProcessor.cpp"/>
+      <FILE id="SYbmG1" name="PluginProcessor.h" compile="0" resource="0"
+            file="Source/PluginProcessor.h"/>
+      <FILE id="OHIACC" name="PluginEditor.cpp" compile="1" resource="0"
+            file="Source/PluginEditor.cpp"/>
+      <FILE id="qlG539" name="PluginEditor.h" compile="0" resource="0" file="Source/PluginEditor.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_plugin_client" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_USE_CURL="0" JUCE_WEB_BROWSER="0" JUCE_STRICT_REFCOUNTEDPOINTER="1"
+               JUCE_VST3_CAN_REPLACE_VST2="0"/>
+  <EXPORTFORMATS>
+    <LINUX_MAKE targetFolder="Builds/LinuxMakefile">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="0" name="Debug" targetName="BBD Chorus 2" vst3BinaryLocation="$(HOME)'/.vst3/Haba the Jut'"
+                       optimisation="3" extraLinkerFlags="-flto" linkTimeOptimisation="1"/>
+        <CONFIGURATION name="Release" targetName="BBD Chorus 2" optimisation="3" extraLinkerFlags="-flto"
+                       vst3BinaryLocation="$(HOME)'/.vst3/Haba the Jut'" isDebug="0"
+                       linkTimeOptimisation="1"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_plugin_client" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_dsp" path="../../../git/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../../git/JUCE/modules"/>
+      </MODULEPATHS>
+    </LINUX_MAKE>
+  </EXPORTFORMATS>
+</JUCERPROJECT>
