@@ -70,11 +70,9 @@ jobs:
             fi
             echo "tag=v${CLEAN}" >> "$GITHUB_OUTPUT"
             echo "cmake_version=${CLEAN}" >> "$GITHUB_OUTPUT"
-            echo "is_release=true" >> "$GITHUB_OUTPUT"
           else
             echo "tag=dev" >> "$GITHUB_OUTPUT"
             echo "cmake_version=" >> "$GITHUB_OUTPUT"
-            echo "is_release=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install Linux dependencies
@@ -103,7 +101,7 @@ jobs:
         shell: bash
         working-directory: build/${{ env.TARGET_NAME }}_artefacts/Release
         run: |
-          BASE="${ARTIFACT_PREFIX}-${{ steps.ver.outputs.tag }}-${{ matrix.platform }}"
+          BASE="${{ env.ARTIFACT_PREFIX }}-${{ steps.ver.outputs.tag }}-${{ matrix.platform }}"
           ARCHIVE="${BASE}.${{ matrix.archive_ext }}"
           mkdir -p "$GITHUB_WORKSPACE/dist"
 
@@ -113,9 +111,14 @@ jobs:
             cmake -E tar czf "$GITHUB_WORKSPACE/dist/${ARCHIVE}" ${{ matrix.formats }}
           fi
 
-          if [[ "${{ runner.os }}" == "Linux" ]]; then
-            (cd "$GITHUB_WORKSPACE/dist" && sha256sum "${ARCHIVE}" > "${BASE}.sha256")
-          fi
+          (
+            cd "$GITHUB_WORKSPACE/dist"
+            if command -v sha256sum >/dev/null 2>&1; then
+              sha256sum "${ARCHIVE}" > "${BASE}.sha256"
+            else
+              shasum -a 256 "${ARCHIVE}" > "${BASE}.sha256"
+            fi
+          )
 
       - uses: actions/upload-artifact@v7
         with:
@@ -151,6 +154,6 @@ jobs:
             gh release create "$TAG" release-artifacts/* \
               --repo "$GH_REPO" \
               --target "${{ github.sha }}" \
-              --title "${RELEASE_TITLE} ${TAG}" \
+              --title "${{ env.RELEASE_TITLE }} ${TAG}" \
               --generate-notes
           fi
